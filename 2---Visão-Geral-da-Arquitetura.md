@@ -1,1 +1,1 @@
-(https://github.com/CIT-SWAT/Android-ReferenceArchitecture/tree/master/wiki_images/diagram_layer_division.png)
+![https://github.com/CIT-SWAT/Android-ReferenceArchitecture/tree/master/wiki_images/diagram_layer_division.png]
