@@ -20,10 +20,10 @@ _É muito importante que o **manager** forneça um mecanismo de cancelamento das
 Este mecanismo está ilustrado no diagrama da seção **Assincronismo** deste documento.
 
 **Camada Business**  
-Conterá as regras de negócio, como por exemplo mecanismo de renovação de token (verificação se o token de sessão é válido antes de uma chamada ao backend);
-Responsável por fazer o parse do dado "cru", seja ela originado do banco (Cursors) ou do Backend (JSONs) em entidades de negócio (User, List<Customer>, etc)
-Métodos SEMPRE retornam um OperationResult<T>, contendo uma entidade de negócio (do tipo 'T'), ou um erro (apenas o código)
-Responsável atualizar o banco com dados retornados do backend
+Conterá as regras de negócio, como por exemplo mecanismo de renovação de token (verificação se o token de sessão é válido antes de uma chamada ao backend);  
+Responsável por fazer o parse do dado "cru", seja ela originado do banco (Cursors) ou do Backend (JSONs) em entidades de negócio (User, List<Customer>, etc)  
+Métodos SEMPRE retornam um OperationResult<T>, contendo uma entidade de negócio (do tipo 'T'), ou um erro (apenas o código)  
+Responsável atualizar o banco com dados retornados do backend  
 Caso exista mecanismo de sync, esta camada também é responsável por decidir se os dados contidos no banco estão atualizados ou não (para o caso dos métodos que retornam dados do banco). Caso positivo, retorna o dado e, em caso negativo retorna cursor vazio;
 
 **Camada Repository**  
