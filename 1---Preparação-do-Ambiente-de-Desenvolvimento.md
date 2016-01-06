@@ -1,21 +1,27 @@
-Introdução
+# Introdução
 	
 Este é um guia passo-a-passo para montagem e configuração do ambiente para o desenvolvimento Android baseado na IDE Android Studio e também algumas dicas de boas práticas para desenvolvimento.
 
-Java Development Kit (JDK)
+# Java Development Kit (JDK)
 
-	Para o desenvolvimento Android, antes da instalação do Android Studio, é necessário a instalação do Java Development Kit (JDK).
+Para o desenvolvimento Android, antes da instalação do Android Studio, é necessário a instalação do Java Development Kit (JDK).
 Obs: para uso do Android Studio, é necessário Java 7 ou mais recente
 
-1 - Verifique se você já tem o Java instalado em sua máquina
-Mac: abra o "Terminal" (Applications > Utilities) e digite "java -version"
-Windows: abra o "Terminal" (Start > Run > digite "cmd") e digite "java -version"
+# Passo-a-passo
 
-O exemplo abaixo exibe a versão do Java instalado - versão 8 (1.8):Caso seja exibida essa mensagem, vá para o próximo tópico "Android Studio".
-Caso contrário, se exibir uma mensagem "Java não encontrado", continue com a instalação.
+1. Verifique se você já tem o Java instalado em sua máquina
+    Mac: abra o "Terminal" (Applications > Utilities) e digite "java -version"
+    Windows: abra o "Terminal" (Start > Run > digite "cmd") e digite "java -version"
 
-2 - Download do Java Development Kit (JDK)
-Entre no site da Oracle, nessa página, para fazer o download do JDK:
+    O exemplo abaixo exibe a versão do Java instalado - versão 8 (1.8):
+
+    ![](https://github.com/CIT-SWAT/Android-ReferenceArchitecture/blob/master/wiki_images/development_environment/dev_env_06.png)
+
+    Caso seja exibida uma mensagem como esta, vá para o próximo tópico "Android Studio".
+    Caso contrário, continue com a instalação.
+
+2. Download do Java Development Kit (JDK)
+    Entre no site da Oracle, nessa página, para fazer o download do JDK:
 
 
 Após o clique no botão acima, você verá a lista de opções para download. Selecione conforme o sistema operacional da sua máquina:
