@@ -32,4 +32,5 @@ Caso exista mecanismo de sync, esta camada também é responsável por decidir s
 
 **Camada Repository**  
 Será responsável por disponibilizar os dados para a camada business. Os dados podem vir do banco SQLite local ou do Backend.
+
 Os dados retornados devem conter o mínimo de tratamento possível. No caso de dados originados do banco local, esta camada retorna Cursor. Para o caso de dados originados do Backend, esta camada retorna um JsonObject (biblioteca Gson)
