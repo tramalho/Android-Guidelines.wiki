@@ -2,7 +2,7 @@
 
 Cada camada terá um pacote com seu nome:
 
-**Camada UI**  
+* **Camada UI**  
 Terá um pacote para cada tela e este pacote conterá todos os elementos de UI específicos àquela tela (Activity, Fragment, Adapters, etc)
 
 **Camada Managers**  
@@ -13,11 +13,11 @@ Manager terá duas responsabilidades:
 - Prover transparência para a UI a respeito da fonte dos dados (se o dado vem do banco ou do backend)  
 - O mecanismo de sincronização (que será discutido na v2 da arquitetura de referência) é importante para que o manager consiga prover esta transparência citada no item anterior.
 
-Para as chamadas assíncronas, os métodos desta camada recebem o parâmetro **_OperationListener_**: uma classe abstrata que deve ser implementada pela camada UI.
+Para as chamadas assíncronas, os métodos desta camada recebem o parâmetro **OperationListener**: uma classe abstrata que deve ser implementada pela camada UI.
 
 _É muito importante que o **manager** forneça um mecanismo de cancelamento das operações. Este mecanismo pode (e deve) ser utilizado pela UI quando a tela for destruída e houver alguma operação assíncrona em progresso, por exemplo. Assim, garatimos que o resultado de uma operação não seja entregue para uma tela (Activity / Fragment) que já tenha sido destruída._
 
-Este mecanismo está ilustrado no diagrama da seção _**Assincronismo**_ deste documento.
+Este mecanismo está ilustrado no diagrama da seção **Assincronismo** deste documento.
 
 **Camada Business**  
 Conterá as regras de negócio, como por exemplo mecanismo de renovação de token (verificação se o token de sessão é válido antes de uma chamada ao backend);
