@@ -2,7 +2,7 @@
 
 Cada camada terá um pacote com seu nome:
 
-* **Camada UI**  
+**Camada UI**  
 Terá um pacote para cada tela e este pacote conterá todos os elementos de UI específicos àquela tela (Activity, Fragment, Adapters, etc)
 
 **Camada Managers**  
