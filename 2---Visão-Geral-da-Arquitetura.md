@@ -136,6 +136,6 @@ public OperationResult<User> login(String username, String password) {
 
 4 - A camada repository efetua a busca do dado solicitado e retorna-o para a camada business com um mínimo de tratamento / encapsulamento - para dados retornados do backend, os dados são encapsulados em um OperationResult que irá conter um JSONObject em caso de sucesso ou um erro; e para dados retornados do banco, os dados estarão encapsulados em um Cursor.
 
-**Nota:**
-A comunicação vertical passando pelas 4 camadas da arquitetura deve ser respeitada apenas para operações que partem da UI. Mecanismos que rodam independente da UI ou sem interação com o usuário podem acessar diretamente a camada business. 
-IMPORTANTE: Neste caso, se o mecanismo rodar enquanto o usuário estiver usando o aplicativo, o próprio mecanismo deve prover o assincronismo para que a main thread não seja bloqueada.
+**Nota:**  
+_A comunicação vertical passando pelas 4 camadas da arquitetura deve ser respeitada apenas para operações que partem da UI. Mecanismos que rodam independente da UI ou sem interação com o usuário podem acessar diretamente a camada business.  
+**IMPORTANTE**: Neste caso, se o mecanismo rodar enquanto o usuário estiver usando o aplicativo, o próprio mecanismo deve prover o assincronismo para que a main thread não seja bloqueada._
