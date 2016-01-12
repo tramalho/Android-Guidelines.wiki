@@ -124,3 +124,11 @@ Para saber mais sobre os tipos de armazenamento e suas características, visite 
 # Integração com Backend
 
 O mecanismo de Integração com Backend é responsável por efetuar um conexão com um servidor e devolver a resposta para o cliente na forma de um _**OperationResult**_. Este objeto poderá conter um erro (na forma de inteiro) ou um _**JSON**_ resultante do retorno do backend. 
+
+A classe responsável por efetuar a conexão e devolver o retorno é a _**BackendIntegrator**_. Instâncias desta classe são construídas passando um objeto **_Context_** para seu construtor. O método responsável por efetuar a operação solicitada é o **_execute_**. Este método recebe um objeto **_ConnectionParameters_** contendo todas as configurações da conexão como _endpoint, connection timeout, parâmetros da requisição_, etc. Objetos desta classe (**_ConnectionParameters_**), por sua vez, são construídas através de sua fábrica **_ConnectionParameters.Builder_**. Após configurar todos os parâmetros desejados através de seus **_setters_**, basta chamar o método **_build()_** para construir uma instância da **_ConnectionParameters_** pronta para ser passada ao **_BackendIntegrator.execute_**.
+
+Este mecanismo é implementado na camada repository e fica dentro do pacote [network](https://github.com/CIT-SWAT/Android-ReferenceArchitecture/tree/master/app/src/main/java/com/ciandt/sample/referenceapplication/repository/network) da Aplicação de Referência. Customize-o para as necessidades do seu projeto.
+
+Design:
+
+![](https://github.com/CIT-SWAT/Android-ReferenceArchitecture/blob/master/wiki_images/mecanisms/backend_access/mecanism_backend_access.png)
