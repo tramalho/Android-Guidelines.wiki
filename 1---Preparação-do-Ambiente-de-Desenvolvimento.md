@@ -104,14 +104,3 @@ Na janela "Choose Device", caso for executar o App no emulador, selecione o radi
 Se for executar no device, selecione o radio button **"Choose a running device"**, selecione o device e clique em **"Ok"**.
 
 O Android Studio instala o App no emulador ou device e o inicia.
-
-# Referências
-Java Development Kit (JDK) - http://www.oracle.com/technetwork/java/javase/downloads/index.html
-
-Android Studio - https://developer.android.com/sdk/index.html
-
-Curso Udacity "Android Development for Beginners" - instruções de instalação:
-
-Mac - https://www.udacity.com/course/viewer#!/c-ud837/l-4034888704/m-4272984313
-
-Windows - https://www.udacity.com/course/viewer#!/c-ud837/l-4034888704/m-4300158589
