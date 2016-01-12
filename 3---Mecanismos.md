@@ -13,9 +13,13 @@ O projeto por padrão vem com a seguinte estrutura:
 
 Quando se cria os flavors de homologação e produção são criados as duas estruturas abaixo:
 
+Ex: Flavor **hmg**:
+
 * /app/src/**hmg**/res
 * /app/src/**hmg**/java
 * /app/src/**hmg**/AndroidManifest.xml
+
+Ex: Flavor **prod**
 
 * /app/src/**prod**/res
 * /app/src/**prod**/java
