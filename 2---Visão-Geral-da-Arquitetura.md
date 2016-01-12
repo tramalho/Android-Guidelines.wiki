@@ -61,10 +61,12 @@ private OperationListener<User> loginListener() {
 
         @Override
         public void onCancel() {
-           // TODO: handle cancellation         }
+           // TODO: handle cancellation         
         }
+    }
 }
 ```
+
 2 - Manager cria AsyncTask para tratar o assincronismo e redireciona a chamada para a camada business em uma thread separada. Nas callbacks de retorno da AsyncTask (sucesso, erro ou cancelamento) o manager redireciona o resultado para a callback passada como parâmetro pela UI:
 
 ```java
