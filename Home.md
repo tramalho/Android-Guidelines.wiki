@@ -1,1 +1,1 @@
-Welcome to the Android-ReferenceArchitecture wiki!
+Este documento descreve um conjunto de boas práticas e recomendações aplicadas em projetos Android.
