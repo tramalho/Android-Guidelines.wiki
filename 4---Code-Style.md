@@ -3,7 +3,7 @@ Boas práticas de Code Style & Conventions para aplicativos Android desenvolvido
 # **1 - Nomenclaturas de Arquivos**
 
 ## **1.1 - Class**
-O padrão UpperCamelCase é recomendado para nomear arquivos de classes. E para as classes que herdam de um componente Android, o nome deve terminar com o nome do componente, exemplo: HomeActivity, LoginFragment, UploadService, etc.
+O padrão [UpperCamelCase](https://en.wikipedia.org/wiki/CamelCase) é recomendado para nomear arquivos de classes. E para as classes que herdam de um componente Android, o nome deve terminar com o nome do componente, exemplo: HomeActivity, LoginFragment, UploadService, etc.
 
 ## **1.2 - Resources**
 
@@ -48,7 +48,7 @@ state_window_focused  | _windowfocused
 [Plugin para gerar xml de state](https://github.com/inmite/android-selector-chapek)
 
 ### **1.2.2 - Layouts**
-Os arquivos de layout devem corresponder aos componentes de Android, ou seja deve iniciar com o nome do componente, exemplos:
+Os arquivos de layout devem corresponder aos componentes de Android, ou seja, devem iniciar com o nome do componente, exemplos:
 ```
 COMPONENTE       | CLASSE        | LAYOUT
 Activity         | LoginActivity | activity_login.xml
@@ -65,7 +65,7 @@ Os arquivos de menus devem conter o prefixo menu_. Exemplo: para tela LoginActiv
 Os arquivos de recursos devem ser no plural. Exemplo: strings.xml, styles.xml, colors.xml, dimens.xml, attrs.xml.
 
 #### **1.2.4.1 - Colors**
-O xml de cores deve representar a paleta de cores da aplicação, e não as cores dos componentes, por isso evite utilizar nomes como button_foreground, radio_button_active. Veja o exemplo abaixo de bons nomes:
+O xml de cores deve representar a paleta de cores da aplicação e não as cores dos componentes, por isso evite utilizar nomes como button_foreground, radio_button_active. Veja o exemplo abaixo de boas práticas:
 ```xml
 <color name="primary">#4CAF50</color>
 <color name="primary_dark">#388E3C</color>
@@ -84,10 +84,10 @@ Os atributos devem ser cadastrados no inicio da classe, com as seguintes regras:
 * Os demais atributos devem iniciar com letra minúscula.
 
 ## **2.2 - Métodos**
-É indicado que o nome do método inicie com um verbo e que execute pequenas funções, caso ultrapasse de 40 linhas pense na possibilidade de seperar em outro método sem prejudicar a estrutura.
+É indicado que o nome do método inicie com um verbo e que execute pequenas funções. Caso ultrapasse 40 linhas, pense na possibilidade de separar em outro método sem prejudicar a estrutura.
 
 ## **2.3 - Ordens dos itens da classe**
-Não existe uma forma correta de ordena os itens de uma classe, mas usar uma ordem lógica e consistente facilita a leitura e entendimento do código. Nós recomendamos a seguinte ordem:  
+Não existe uma forma correta de ordenar os itens de uma classe, mas usar uma ordem lógica e consistente facilita a leitura e entendimento do código. Nós recomendamos a seguinte ordem:  
 1 - Constantes  
 2 - Atributos  
 3 - Construtores  
@@ -96,16 +96,16 @@ Não existe uma forma correta de ordena os itens de uma classe, mas usar uma ord
 6 - Métodos privados  
 7 - Inner Class e Interfaces  
 
-Para os métodos que representam o ciclo de vida da Activity ou Fragment é importante agrupá-los e ordená-los conforme a sequência de execução. Mais detalhes veja em [Managing the Activity Lifecycle](http://developer.android.com/guide/components/activities.html#Lifecycle) e [Handling the Fragment Lifecycle](http://developer.android.com/guide/components/fragments.html#Lifecycle).
+Para os métodos que representam o ciclo de vida da Activity ou Fragment é importante agrupá-los e ordená-los conforme a sequência de execução. Mais detalhes em [Managing the Activity Lifecycle](http://developer.android.com/guide/components/activities.html#Lifecycle) e [Handling the Fragment Lifecycle](http://developer.android.com/guide/components/fragments.html#Lifecycle).
 
 ## **2.4 - Ordenação dos parâmetros de métodos**
-Em Android é comum passar Context como parâmetro nós métodos, é sugerio que ela seja o primeiro parametro. E as interfaces de callback devem ser o último parâmetro.
+Em Android é comum passar Context como parâmetro nos métodos. É sugerido que este seja o primeiro parâmetro. E as interfaces de callback, devem ser o último parâmetro.
 ```java
 public void loginAsync(Context context, User user, UserCallback callback);
 ```
 
 ## **2.5 - Constantes de String, nomes e valores**
-O Android SDK contém elementos como SharedPreferences, Bundle, Intent que são chave-valor, assim você acaba criando constantes para as chaves. E para criar as constantes é recomendado se usar static final e iniciar com os seguintes prefixos:
+O Android SDK contém elementos como SharedPreferences, Bundle, Intent que são elementos chave-valor. Assim você acaba criando constantes para as chaves. E para criar as constantes, é recomendado usar static final e iniciar com os seguintes prefixos:
 ```
 ELEMENTO           | PREFIXO
 SharedPreferences  | PREF_
@@ -144,7 +144,7 @@ Menu      | menu_
 ```
 
 ## **3.2 - Strings**
-As strings devem iniciar com o prefixo que representa sua tela, etc. Exemplo se temos uma tela de cadastro poderiamos criar strings como registration_email_hint, registration_age_hint, etc. Caso as strings não pertença a uma tela especifica, você pode usar as regras abaixo:
+As strings devem iniciar com o prefixo que representa sua tela, etc. Exemplo se temos uma tela de cadastro poderiamos criar strings como registration_email_hint, registration_age_hint, etc. Caso a string não pertença à uma tela específica, você pode usar as regras abaixo:
 ```
 PREFIXO  | DESCRIÇÃO
 error_   | Mensagens de erro
@@ -162,11 +162,11 @@ Não existe uma regra especifica para ordenar os atributos, mas uma boa prática
 4 - Os demais atributos de layout, em ordem alfabética  
 5 - Os atributos restantes, em ordem alfabética
 
-## **3.4 - Styles e Theme**
+## **3.4 - Styles e Themes**
 Estilos e temas devem seguir as regras citadas acima, a única regra aqui é nomear os estilos e temas com o padrão **UpperCamelCase**.
 
 # **4 - Identação**
-Outras padronizações de Code Style, como, onde adicionar espaços, quebras de linha, tabs, etc podem ser configuradas automaticamente, simplesmente importando o arquivo de Code Style recomendado pela arquitetura de referência.
+Outras padronizações de Code Style, como, onde adicionar espaços, quebras de linha, tabs, etc podem ser configuradas automaticamente, simplesmente importando o [arquivo de Code Style](https://github.com/CIT-SWAT/Android-ReferenceArchitecture/blob/master/wiki_files/code_style.jar) recomendado pela arquitetura de referência.
 Para importá-lo, acesse (no Android Studio) o menu _File_ => _Import Settings..._
 
 # **5 - Javadoc**
