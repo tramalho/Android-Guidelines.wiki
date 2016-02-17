@@ -1,3 +1,10 @@
+[**BuildTypes + Flavors**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/3---Mecanismos#buildtypes--flavors)  
+[**Logging**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/3---Mecanismos#logging)  
+[**Push Notification**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/3---Mecanismos#push-notification)  
+[**Assincronismo**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/3---Mecanismos#assincronismo)  
+[**Armazenamento**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/3---Mecanismos#armazenamento)  
+[**Integração com Backend**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/3---Mecanismos#integra%C3%A7%C3%A3o-com-backend)
+
 # BuildTypes + Flavors
 
 BuildType é a versão da build (apk) que é gerada do aplicativo, geralmente debug (desenvolvimento) e release (produção / publicação). É possível criar quantos BuidTypes forem necessários.
