@@ -1,46 +1,142 @@
-# Flavors
+# BuildTypes + Flavors
 
-Flavors permite criar versões (ou sabores) diferentes para a aplicação, exemplos:
+BuildType é a versão da build (apk) que é gerada do aplicativo, geralmente debug (desenvolvimento) e release (produção / publicação). É possível criar quantos BuidTypes forem necessários.
 
-* Criar versões de teste, homologação e produção, e manter as 3 versões instaladas no device.
-* Criar versões customizadas para cada cliente, mudando apenas os arquivos de recursos, como layout, imagens, cores, strings, etc.
+Através dos Flavors, é possível criar versões (ou sabores) diferentes para a aplicação.
+
+Com a combinação dos dois, é possível:
+
+* Criar versões customizadas para cada cliente, mudando apenas os arquivos de recursos, como layout, imagens, cores, strings, etc. Exemplo: uma versão "free" e outra versão "pro" do mesmo aplicativo.
+* Criar versões de teste, homologação, produção e manter as 3 versões instaladas no device.
 
 O projeto por padrão vem com a seguinte estrutura:
 
-* /app/src/main/res
 * /app/src/main/java
+* /app/src/main/res
 * /app/src/main/AndroidManifest.xml
 
-Quando se cria os flavors de homologação e produção são criados as duas estruturas abaixo:
+Nesse exemplo, vamos considerar duas versões do aplicativo. Nesse caso, são criados as duas estruturas abaixo:
 
-Ex: Flavor **hmg**:
+Ex: Flavor **free**:
 
-* /app/src/**hmg**/res
-* /app/src/**hmg**/java
-* /app/src/**hmg**/AndroidManifest.xml
+* /app/src/**free**/java
+* /app/src/**free**/res
+* /app/src/**free**/AndroidManifest.xml
 
-Ex: Flavor **prod**
+Ex: Flavor **pro**
 
-* /app/src/**prod**/res
-* /app/src/**prod**/java
-* /app/src/**prod**/AndroidManifest.xml
+* /app/src/**pro**/java
+* /app/src/**pro**/res
+* /app/src/**pro**/AndroidManifest.xml
 
-Exemplo de como configurar flavors no arquivo _build.gradle_ do módulo.
+Exemplo de como configurar BuildTypes e Flavors no arquivo _build.gradle_ do módulo (app/build.gradle):
 
-![](https://github.com/CIT-SWAT/Android-ReferenceArchitecture/blob/master/wiki_images/mecanisms/flavors/flavors01.png)
+```groovy
+android {
+   defaultConfig{
+      applicationId 'com.ciandt.sample.referenceapplication'
+   }
 
-O flavor também permite a criação de atributos personalizados, que podem ser acessados através da classe BuildConfig, exemplo:
+   buildTypes {
+      debug {
+         applicationIdSuffix ".debug"
+      }
+      release {
+         ... //configuração do ProGuard, por exemplo
+      }
+   }
 
-![](https://github.com/CIT-SWAT/Android-ReferenceArchitecture/blob/master/wiki_images/mecanisms/flavors/flavors02.png)
+   produtFlavors {
+      free {
+         'com.ciandt.sample.referenceapplication.free'
+      }
+      pro {
+         'com.ciandt.sample.referenceapplication.pro'
+      }
+   }
+}
+```
 
-Resultado da classe BuildConfig:
+Tanto o BuildType quanto o Flavor, permitem a criação de atributos personalizados, através da utilização do método do Gradle _buildConfigField_:
 
-![](https://github.com/CIT-SWAT/Android-ReferenceArchitecture/blob/master/wiki_images/mecanisms/flavors/flavors03.png)
+```groovy
+buildTypes {
+   debug {
+      ...
+      buildConfigField("int", "LOG_LEVEL", "1")
+      buildConfigField("String", "DEFAULT_HOST", "\"api.parse.com/1\"")
+   }
+   release {
+      ...
+      buildConfigField("int", "LOG_LEVEL", "0")
+      buildConfigField("String", "DEFAULT_HOST", "\"api.parse.com/prod/1\"")
+   }
+}
 
-Os flavors funcionam com herança: se uma certa propriedade não for declarada em um dos flavors, será considerada a propriedade declarada na seção **defaultConfig** do _build.gradle_. 
+produtFlavors {
+   free {
+      ...
+      buildConfigField("String", "ANALYTICS_TRACK_ID", "\"UA-000000-01\"")
+   }
+   pro {
+      ...
+      buildConfigField("String", "ANALYTICS_TRACK_ID", "\"UA-000000-02\"")
+   }
+}
+```
 
-O mecanismo de flavors também realiza o merge do arquivo de Manifest do projeto. Com isso não é preciso duplicar as configurações do arquivo principal.
+Esses atributos podem ser acessados através da classe _BuildConfig_, gerada automaticamente (não deve ser alterada):
 
+![](https://github.com/CIT-SWAT/Android-ReferenceArchitecture/blob/master/wiki_images/mecanisms/flavors/build_config.png)
+
+A combinação do BuildType + Flavor resulta no Build Variant. Basta selecionar para gerar a versão desejada do aplicativo:
+
+![](https://github.com/CIT-SWAT/Android-ReferenceArchitecture/blob/master/wiki_images/mecanisms/flavors/build_variants.png)
+
+Ao alterar o Build Variant, automaticamente a classe _BuildConfig_ é gerada novamente com as respectivas configurações selecionadas.
+
+Os Flavors funcionam com herança, ou seja, se uma certa propriedade não for declarada em um dos Flavors, será considerada a propriedade declarada na seção **defaultConfig** do _build.gradle_. As propriedades definidas no defaultConfig, são pertinentes à todos os Build Variants.
+
+A codificação comum à todos os Flavors, deve ficar na pasta "main", de modo que possa ser reutilizado por todos os Flavors. Caso haja customização de telas e fluxos, essa codificação deverá ser feita individualmente em cada Flavor e armazenada dentro das respectivas pastas (Flavors).
+
+No Android, só é possível sobrescrever resources (xml's, imagens). Codificação Java, não é possível duplicar ou sobrescrever, ou seja, uma classe com um determinado package deve existir unicamente dentro da pasta "main" (código reutilizável do aplicativo) ou dentro das pastas (Flavors) que se aplique (codificação específica de cada Flavor). Nos casos onde a classe (tela, fluxo) se aplicar em mais de um Flavor e cada Flavor possuir sua implementação, o nome dessa classe + package, por boa prática, poderão / deverão ser os mesmos. Veja abaixo:
+
+```
+android-guidelines
+- app > src
+  - main <- pasta default (codificação reutilizável)
+    - java
+      - com.ciandt.sample.referenceapplication
+        - MainActivity.java <- tela comum (codificação reutilizável)
+        - DetailActivity.java <- tela comum (codificação reutilizável)
+    - res
+      - layout
+        - activity_main.xml <- tela comum (codificação reutilizável)
+        - activity_detail.xml <- tela comum (codificação reutilizável)
+    - AndroidManifest.xml <- MainActivity e DetailActivity
+  - free
+    - java
+      - com.ciandt.sample.referenceapplication
+        - SecondActivity.java <- tela customizada free
+        - ThirdActivity.java <- tela específica free
+    - res
+      - layout
+        - activity_second.xml <- tela customizada free
+        - activity_third.xml <- tela específica free
+      - values
+        - styles.xml <- styles (paleta cores) free
+    - AndroidManifest.xml <- SecondActivity e ThirdActivity
+  - pro
+    - java
+      - com.ciandt.sample.referenceapplication
+        - SecondActivity.java <- tela customizada pro
+    - res
+      - layout
+        - activity_second.xml <- tela customizada pro
+      - values
+        - styles.xml <- styles (paleta cores) pro
+    - AndroidManifest.xml <- SecondActivity
+```
 
 # Logging
 
