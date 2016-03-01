@@ -10,10 +10,10 @@ Benefícios:
 
 Contras:
 * Tamanho do APK pode aumentar substancialmente, exemplo: 2-3MB por arquitetura
-* O desempenho do banco pode diminuir um pouco
+* O desempenho das consultas pode diminuir um pouco
 * É preciso gerenciar de forma segura a chave de criptografia.
 
-Veja uma comparação de um teste simples entre o banco criptografado e não criptografado.
+Veja uma comparação de um teste simples entre o banco sem criptografia e com criptografia.
 
 <img src="https://raw.githubusercontent.com/CIT-SWAT/Android-Guidelines/master/wiki_images/mecanisms/database/encryption_off.png" width="300">
 
@@ -21,7 +21,17 @@ Veja uma comparação de um teste simples entre o banco criptografado e não cri
 
 ## Adicionando ao projeto:
 
-No **build.gradle** do seu módulo adicione a seguinte dependência:
+Antes de configurar o SQLCipher, você precisa configurar o NDK em seu projeto:
+
+* Clique com o botão direito em seu módulo e selecione **Open Module Settings**, em SDK Location verifique se o NDK está configurado conforme a imagem abaixo:
+
+<img src="https://raw.githubusercontent.com/CIT-SWAT/Android-Guidelines/master/wiki_images/mecanisms/database/ndk_config.png" width="600">
+
+Caso ainda não tenha o NDK, o Android Studio te oferece a opção de download, veja abaixo:
+
+<img src="https://raw.githubusercontent.com/CIT-SWAT/Android-Guidelines/master/wiki_images/mecanisms/database/ndk_download.png" width="600">
+
+Depois de configurado o NDK, acesse o **build.gradle** do seu módulo e adicione a seguinte dependência:
 
 ```groovy
 dependencies {
@@ -37,6 +47,7 @@ import android.database.Cursor;
 import android.database.DatabaseUtils; 
 import android.database.SQLException; 
 import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
 ```
 pelas classes do SQLCipher
 
@@ -45,6 +56,7 @@ import net.sqlcipher.Cursor;
 import net.sqlcipher.DatabaseUtils; 
 import net.sqlcipher.SQLException; 
 import net.sqlcipher.database.SQLiteDatabase;
+import net.sqlcipher.database.SQLiteOpenHelper
 ```
 
 Agora toda vez que você utilizar o método getWritableDatabase() é preciso passar a chave de criptografia:
@@ -52,7 +64,7 @@ Agora toda vez que você utilizar o método getWritableDatabase() é preciso pas
 ```java
 getWritableDatabase('my_secure_key')
 ```
-E por último é importante que você execute a inicialização do SQLCipher e somente uma vez, antes de qualquer chamada ao banco de dados.
+E por último, é importante que você execute o carregamento das libs do SQLCipher antes da primeira chamada ao banco de dados.
 
 ```java
 SQLiteDatabase.loadLibs(context);
