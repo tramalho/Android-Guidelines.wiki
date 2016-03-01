@@ -52,3 +52,8 @@ Agora toda vez que você utilizar o método getWritableDatabase() é preciso pas
 ```java
 getWritableDatabase('my_secure_key')
 ```
+E por último é importante que você execute a inicialização do SQLCipher e somente uma vez, antes de qualquer chamada ao banco de dados.
+
+```java
+SQLiteDatabase.loadLibs(context);
+```
