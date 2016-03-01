@@ -14,6 +14,7 @@ Contras:
 Veja uma comparação de um test simples entre o banco criptografo e não criptografado.
 
 
-<img src="https://raw.githubusercontent.com/CIT-SWAT/Android-Guidelines/master/wiki_images/mecanisms/database/encryption_off.png" width="100">
+<img src="https://raw.githubusercontent.com/CIT-SWAT/Android-Guidelines/master/wiki_images/mecanisms/database/encryption_off.png" width="300">
 
-![Encryption On](https://raw.githubusercontent.com/CIT-SWAT/Android-Guidelines/master/wiki_images/mecanisms/database/encryption_on.png)
+
+<img src="https://raw.githubusercontent.com/CIT-SWAT/Android-Guidelines/master/wiki_images/mecanisms/database/encryption_on.png" width="300">
