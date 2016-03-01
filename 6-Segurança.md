@@ -13,7 +13,7 @@ Contras:
 * O desempenho do banco pode diminuir um pouco
 * É preciso gerenciar de forma segura a chave de criptografia.
 
-Veja uma comparação de um teste simples entre o banco com criptografado e não criptografado.
+Veja uma comparação de um teste simples entre o banco criptografado e não criptografado.
 
 <img src="https://raw.githubusercontent.com/CIT-SWAT/Android-Guidelines/master/wiki_images/mecanisms/database/encryption_off.png" width="300">
 
