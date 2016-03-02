@@ -178,6 +178,9 @@ A comunicação entre dispositivo, backend e GCM (Google Cloud Messaging) é dem
 
 Portanto, o servidor de push notification (pode ser o próprio backend do aplicativo) envia o push notification para o GCM e, este sim, redireciona-o para o dispositivo do usuário.
 
+Antes de começar, você precisa criar um projeto no Google Developers Console e habilitar o GCM para este projeto. Para isto, basta seguir o [wizard](https://developers.google.com/mobile/add) de criação de projetos.
+
+Com o projeto criado no Google Developers Console, é hora de voltar os olhos para o _client side_. 
 Para que seu aplicativo esteja apto a receber _pushes_, é necessário um setup inicial. Este setup consiste em registrar o dispositivo no GCM e no backend para que estes identifiquem os dispositivos alvos do push.
 
 Normalmente, este registro é feito no primeiro momento a partir do qual se deseja receber push notifications (primeiro launch da app, após login, etc).
