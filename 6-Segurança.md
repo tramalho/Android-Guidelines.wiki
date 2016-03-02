@@ -106,7 +106,7 @@ SQLiteDatabase.loadLibs(context);
 # Security SharedPreferences
 
 ## Introdução
-Para armazenar dados simples do tipo chave/valor utilizamos o [SharedPreferences](http://developer.android.com/reference/android/content/SharedPreferences.html). E algums dados à serem armazenados são sensíveis, ou seja, devem ser protegidos. Para isso criptografamos nosso [SharedPreferences](http://developer.android.com/reference/android/content/SharedPreferences.html).
+Para armazenar dados simples do tipo chave/valor utilizamos o [SharedPreferences](http://developer.android.com/reference/android/content/SharedPreferences.html). E alguns dados à serem armazenados são sensíveis, ou seja, devem ser protegidos. Para isso criptografamos nosso [SharedPreferences](http://developer.android.com/reference/android/content/SharedPreferences.html).
 
 A partir da API 18 foi incorporado ao Android o mecanismo [KeyStore](http://developer.android.com/training/articles/keystore.html). Nele podemos guardar nossas **chaves de criptografia** de uma forma segura. Para API's menores que 18 não temos esse mecanismo, devemos utilizar outras formas tais como: Salvar hardcoded ou ter algum serviço para retorná-lo, etc.
 
