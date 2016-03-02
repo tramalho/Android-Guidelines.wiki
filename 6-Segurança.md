@@ -1,6 +1,6 @@
 [**Conexão HTTPS e SSL**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/6-Seguran%C3%A7a#conex%C3%A3o-https-e-ssl)
-[**SQLCipher**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/6-Seguran%C3%A7a#sqlcipher)  
 
+[**SQLCipher**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/6-Seguran%C3%A7a#sqlcipher)  
 
 # Conexão HTTPS e SSL
 
