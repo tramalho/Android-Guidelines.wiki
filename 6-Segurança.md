@@ -2,7 +2,7 @@
 
 [**SQLCipher**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/6-Seguran%C3%A7a#sqlcipher) 
 
-[**SharedPreferences**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/6-Seguran%C3%A7a#Security-SharedPreferences) 
+[**SharedPreferences**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/6-Seguran%C3%A7a#security-sharedpreferences) 
  
 
 # Conexão HTTPS e SSL
