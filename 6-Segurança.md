@@ -1,3 +1,29 @@
+# Conexão HTTPS e SSL
+
+Se sua aplicação tem integração com backend que possui conexão segura, ou seja HTTPS, você precisa validar o certificado e o hostname.
+
+A classe [BackendIntegrator](https://github.com/CIT-SWAT/Android-Guidelines/blob/master/app/src/main/java/com/ciandt/sample/referenceapplication/repository/network/BackendIntegrator.java) já possuiu toda implementação necessária. Vamos aos passos para configurar uma conexão segura:
+
+* Definir sua chave pública do certificado na classe [BackendIntegrator](https://github.com/CIT-SWAT/Android-Guidelines/blob/master/app/src/main/java/com/ciandt/sample/referenceapplication/repository/network/BackendIntegrator.java#L44)
+
+```java
+ private static final List<String> certs = Collections.singletonList("my_backend_certificates");
+```
+
+* Habilitar a conexão segura no [ConnectionParameters](https://github.com/CIT-SWAT/Android-Guidelines/blob/master/app/src/main/java/com/ciandt/sample/referenceapplication/repository/network/ConnectionParameters.java):
+
+```java
+final ConnectionParameters connectionParams = new ConnectionParameters.Builder()
+                .scheme(ConnectionParameters.Scheme.HTTPS)
+                .endpoint(NetworkConstants.Endpoints.LOGIN)
+                .operationMethod(ConnectionParameters.OperationMethod.GET)
+                .urlParameters(urlParameters)
+                .build();
+
+```
+
+É importante observar, que se o certificado SSL expirar, é preciso atualizar na aplicação com nova chave pública.
+
 # SQLCipher
 
 SQLCipher é uma extensão do SQLite que fornece de forma transparente criptografia para banco de dados.
