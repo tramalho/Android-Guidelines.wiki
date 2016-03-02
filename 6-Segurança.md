@@ -23,6 +23,7 @@ A classe [BackendIntegrator](https://github.com/CIT-SWAT/Android-Guidelines/blob
 final ConnectionParameters connectionParams = new ConnectionParameters.Builder()
                 .scheme(ConnectionParameters.Scheme.HTTPS)
                 .endpoint(NetworkConstants.Endpoints.LOGIN)
+                .enableSecurity(true)
                 .operationMethod(ConnectionParameters.OperationMethod.GET)
                 .urlParameters(urlParameters)
                 .build();
