@@ -168,7 +168,33 @@ A classe de Log implementando o mecanismo acima pode ser encontrada no pacote [i
 
 # Push Notification
 
-O mecanismo de Push Notification consiste em tratar de forma escalável diversos tipos de push notifications enviados pelo backend.
+## Setup
+
+Push notifications são mensagens enviadas para o dispositivo do usuário e tratadas por algum aplicativo registrado para trata-las. Também é possível enviar _upstream_ pushes, isto é, pushes originados do dispositivo com destino ao backend. No entanto, esta é uma forma incomum de se utilizar push notifications e, portanto, não será tratada nesta arquitetura de referência.
+
+A comunicação entre dispositivo, backend e GCM (Google Cloud Messaging) é demonstrada na figura abaixo:
+
+![](https://github.com/CIT-SWAT/Android-Guidelines/blob/master/wiki_images/mecanisms/push_notification/push_notification_architecture.png)
+
+Portanto, o servidor de push notification (pode ser o próprio backend do aplicativo) envia o push notification para o GCM e, este sim, redireciona-o para o dispositivo do usuário.
+
+Para que seu aplicativo esteja apto a receber _pushes_, é necessário um setup inicial. Este setup consiste em registrar o dispositivo no GCM e no backend para que estes identifiquem os dispositivos alvos do push.
+
+Normalmente, este registro é feito no primeiro momento a partir do qual se deseja receber push notifications (primeiro launch da app, após login, etc).
+
+O processo de registro para push notifications está implementado na arquitetura de referência e está localizado no package [notification.setup](https://github.com/CIT-SWAT/Android-Guidelines/tree/master/app/src/main/java/com/ciandt/sample/referenceapplication/notification/setup). As entidades envolvidas neste processo são:
+
+* [GcmRegistrationService.java](https://github.com/CIT-SWAT/Android-Guidelines/blob/master/app/src/main/java/com/ciandt/sample/referenceapplication/notification/setup/GcmRegistrationService.java): Responsável por obter o token de registro do GCM e enviá-lo ao backend. Também se certifica de salvar o token localmente para que não seja mais necessário acessar o GCM para obtê-lo novamente.
+
+* [GcmInstanceIDListenerService.java](https://github.com/CIT-SWAT/Android-Guidelines/blob/master/app/src/main/java/com/ciandt/sample/referenceapplication/notification/setup/GcmInstanceIDListenerService.java): Responsável por tratar renovação de token do GCM. Quando isso acontece, este serviço é invocado automaticamente pelo framework e, então, o [GcmRegistrationService.java](https://github.com/CIT-SWAT/Android-Guidelines/blob/master/app/src/main/java/com/ciandt/sample/referenceapplication/notification/setup/GcmRegistrationService.java) deve ser invocado para obter um novo token do GCM.
+
+O guia completo para setup de push notification pode ser encontrado na [documentação](https://developers.google.com/cloud-messaging/android/start) oficial da Google.
+
+## Tratamento de Push Notification
+
+O mecanismo de Push Notification consiste em tratar de forma escalável diversos tipos de push notifications enviados pelo backend. Inicialmente, o mecanismo está preparado para tratar push notifications do tipo _**sync**_ e do tipo _**alert**_. 
+Pushes do tipo _**sync**_ devem ser tratados executando uma ação em background de forma silenciosa, ou seja, o usuário não saberá que um push chegou naquele momento. Um exemplo de push do tipo sync pode ser um sincronização que a app precisa fazer devido a uma alteração de dados no backend originada de outra fonte (usuário alterou dados cadastrais pelo site, por exemplo) 
+Pushes do tipo _**alert**_ podem ou não executar uma ação em background mas devem, obrigatoriamente, notificar o usuário de sua execução. Exemplo: trial expirando, alguma promoção de interesse do usuário, etc.
 
 Este é um dos mecanismos que podem acessar diretamente a camada **Business** para obter os dados. Isto porque ele utiliza [IntentService](http://developer.android.com/reference/android/app/IntentService.html) para processar os pushes e este já contém o processamento em background assíncrono fornecido pela camada **Manager**.
 
