@@ -1,6 +1,9 @@
 [**Conexão HTTPS e SSL**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/6-Seguran%C3%A7a#conex%C3%A3o-https-e-ssl)
 
-[**SQLCipher**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/6-Seguran%C3%A7a#sqlcipher)  
+[**SQLCipher**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/6-Seguran%C3%A7a#sqlcipher) 
+
+[**SharedPreferences**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/6-Seguran%C3%A7a#Security-SharedPreferences) 
+ 
 
 # Conexão HTTPS e SSL
 
@@ -98,4 +101,58 @@ E por último, é importante que você execute o carregamento das libs do SQLCip
 
 ```java
 SQLiteDatabase.loadLibs(context);
+```
+
+# Security SharedPreferences
+
+## Introdução
+Para armazenar dados simples do tipo chave/valor utilizamos o [SharedPreferences](http://developer.android.com/reference/android/content/SharedPreferences.html). E algums dados à serem armazenados são sensíveis, ou seja, devem ser protegidos. Para isso criptografamos nosso [SharedPreferences](http://developer.android.com/reference/android/content/SharedPreferences.html).
+
+A partir da API 18 foi incorporado ao Android o mecanismo [KeyStore](http://developer.android.com/training/articles/keystore.html). Nele podemos guardar nossas **chaves de criptografia** de uma forma segura. Para API's menores que 18 não temos esse mecanismo, devemos utilizar outras formas tais como: Salvar hardcoded ou ter algum serviço para retorná-lo, etc.
+
+A classe [SecurityPreferences](https://github.com/CIT-SWAT/Android-Guidelines/blob/master/app/src/main/java/com/ciandt/sample/referenceapplication/infrastructure/SecurityPreferences.java) é onde implementamos o mecanismo de criptografia do [SharedPreferences](http://developer.android.com/reference/android/content/SharedPreferences.html).
+
+## Funcionamento
+
+A key precisa ser criptografada usando uma criptografia simétrica, ou seja, o resultado deve ser o mesmo após passado pelo algorítimo de criptografia para que possamos busca-lá, já nosso valor, que é o dado mais sensível é utilizado uma criptografia assímetrica, ou seja, seu resultado muda cada vez que passamos ele pelo algoritimo.
+
+
+### Resultado
+Sem criptografia:
+
+```
+<string name="user">androiduser@ciandt.com</string>
+```
+
+Com criptogria:
+
+```
+<string name="S5VcIwx80kCs3quWfhy9mg==">hXVzk4+cv0c+a49LRj9aoQ7IIYGolHhW7rbp7RUA01X0FmDz5n50KLxhVr2gatSencl1viDhWlSz
+JDm430AhvGSp0eIyM+zcVIZXe7nMg/7CysmWwuDMqrr9I5iLfHgjcIarwmpXjLy5DWdfiyALjPZD
+z8oqU77iOg+9DO+jpETlpNVnAodq1JQ1qVJvpAGDN2dQ8fln5QmAirrMRH6DWbXOYshJg7bT2Elk
+i4BEhjIXZSPutCSe0t6c4X1BMOr70Tcnscrh6GztAIZspkW9hzzcIeOpPi19wEG9Ou8CB5wOwR6I
+ISnWjRHg1kAJ06hleoGkVopKLhUN5Ax1m6VqNA==
+    </string>
+```
+
+## Utilização
+
+Na classe de [Constantes](https://github.com/CIT-SWAT/Android-Guidelines/blob/master/app/src/main/java/com/ciandt/sample/referenceapplication/infrastructure/Constants.java) dentro de SecurityKeys alterar o valor das seguintes constantes:
+
+```
+String ALIAS; // Nome do alias para o KeyStore
+
+String PREFERENCE_NAME; // Nome do SharedPreference
+
+String GENERIC_KEY; // Chave de criptografia utilizada em Api's < 18
+
+```
+Feito isso basta instanciar a classe e utilizar os métodos, como por exemplo:
+
+```
+// Salvar uma string
+storeString("key", "value");
+
+// Recuperar o valor de uma key
+getStoredString("key");
 ```
