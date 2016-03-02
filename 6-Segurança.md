@@ -1,3 +1,7 @@
+[**Conexão HTTPS e SSL**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/6-Seguran%C3%A7a#conex%C3%A3o-https-e-ssl)
+[**SQLCipher**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/6-Seguran%C3%A7a#sqlcipher)  
+
+
 # Conexão HTTPS e SSL
 
 Se sua aplicação tem integração com backend que possui conexão segura, ou seja HTTPS, você precisa validar o certificado e o hostname.
