@@ -95,9 +95,17 @@ import net.sqlcipher.database.SQLiteOpenHelper
 
 Agora toda vez que você utilizar o método getWritableDatabase() é preciso passar a chave de criptografia:
 
+
 ```java
-getWritableDatabase('my_secure_key')
+public static SQLiteDatabase getDatabase(final Context context) {
+        DatabaseSQLCipher sqlCipher = new DatabaseSQLCipher(context);
+        SQLiteDatabase database = sqlCipher.getWritableDatabase(getKeyDataBase(context));
+        return database;
+}
 ```
+
+Confira a implementação completa da classe [DatabaseSQLCipher](https://github.com/CIT-SWAT/Android-Guidelines/blob/master/app/src/main/java/com/ciandt/sample/referenceapplication/repository/database/DatabaseSQLCipher.java).
+
 E por último, é importante que você execute o carregamento das libs do SQLCipher antes da primeira chamada ao banco de dados.
 
 ```java
