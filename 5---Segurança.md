@@ -138,8 +138,7 @@ A key precisa ser criptografada usando uma criptografia simétrica, ou seja, o r
 
 #### Recuperar dados
 
-<img src="https://raw.githubusercontent.com/CIT-SWAT/Android-
-Guidelines/master/wiki_images/seguranca/get_shared_preference.png"/>
+<img src="https://raw.githubusercontent.com/CIT-SWAT/Android-Guidelines/master/wiki_images/seguranca/get_shared_preference.png"/>
 
 ### Resultado
 Sem criptografia:
