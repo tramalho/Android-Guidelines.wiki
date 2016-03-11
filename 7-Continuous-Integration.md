@@ -1,0 +1,1 @@
+Nesta documentação não iremos a bordar sobre os conceitos de CI, que você pode consultar nosso site da Academia de Great Coders.
