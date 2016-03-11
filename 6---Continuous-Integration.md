@@ -1,5 +1,3 @@
-#C.I
-
 Essa documentação não iremos a bordar sobre os conceitos de CI, que você pode consultar nosso site da [Academia de Great Coders](https://sites.google.com/a/ciandt.com/academia-de-great-coders/03-devops-expert/02-continuous-integration).
 
 ##Jenkins
