@@ -36,13 +36,20 @@ final ConnectionParameters connectionParams = new ConnectionParameters.Builder()
 
 SQLCipher é uma extensão do SQLite que fornece de forma transparente criptografia para banco de dados.
 
-Benefícios:
+**Motivações:**
+
+* Guarda dados pessoais do usuário na aplicação.
+* Dados sensíveis para o cliente.
+* Aplicações que não possuem token e é preciso salvar os dados de acesso na aplicação. 
+
+**Benefícios:**
 
 * Criptografia AES de 256bits
 * Open Source, e em constante evolução
 * Suporta as mesmas funções do SQLite padrão do Android
 
-Contras:
+**Contras:**
+
 * Tamanho do APK pode aumentar substancialmente, exemplo: 2-3MB por arquitetura
 * O desempenho das consultas pode diminuir um pouco
 * É preciso gerenciar de forma segura a chave de criptografia.
@@ -125,6 +132,14 @@ A classe [SecurityPreferences](https://github.com/CIT-SWAT/Android-Guidelines/bl
 
 A key precisa ser criptografada usando uma criptografia simétrica, ou seja, o resultado deve ser o mesmo após passado pelo algorítimo de criptografia para que possamos busca-lá, já nosso valor, que é o dado mais sensível é utilizado uma criptografia assímetrica, ou seja, seu resultado muda cada vez que passamos ele pelo algoritimo.
 
+#### Salvar dados
+
+<img src="https://raw.githubusercontent.com/CIT-SWAT/Android-Guidelines/master/wiki_images/seguranca/save_shared_preference.png"/>
+
+#### Recuperar dados
+
+<img src="https://raw.githubusercontent.com/CIT-SWAT/Android-
+Guidelines/master/wiki_images/seguranca/get_shared_preference.png"/>
 
 ### Resultado
 Sem criptografia:
@@ -148,7 +163,7 @@ ISnWjRHg1kAJ06hleoGkVopKLhUN5Ax1m6VqNA==
 
 Na classe de [Constantes](https://github.com/CIT-SWAT/Android-Guidelines/blob/master/app/src/main/java/com/ciandt/sample/referenceapplication/infrastructure/Constants.java) dentro de SecurityKeys alterar o valor das seguintes constantes:
 
-```
+```java
 String ALIAS; // Nome do alias para o KeyStore
 
 String PREFERENCE_NAME; // Nome do SharedPreference
@@ -158,7 +173,7 @@ String GENERIC_KEY; // Chave de criptografia utilizada em Api's < 18
 ```
 Feito isso basta instanciar a classe e utilizar os métodos, como por exemplo:
 
-```
+```java
 // Salvar uma string
 storeString("key", "value");
 
