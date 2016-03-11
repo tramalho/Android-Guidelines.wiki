@@ -38,9 +38,9 @@ SQLCipher é uma extensão do SQLite que fornece de forma transparente criptogra
 
 **Motivações:**
 
-* Guarda dados pessoais do usuário na aplicação.
-* Dados sensíveis para o cliente.
-* Aplicações que não possuem token e é preciso salvar os dados de acesso na aplicação. 
+* Salvar dados pessoais do usuário na aplicação.
+* Salvar dados sensíveis para o cliente.
+* Aplicações que não possuem token, e é preciso salvar os dados de acesso na aplicação. 
 
 **Benefícios:**
 
