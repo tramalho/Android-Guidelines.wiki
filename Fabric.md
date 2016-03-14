@@ -1,0 +1,1 @@
+Fabric é o framework do Twitter para o desenvolvimento de aplicações móveis. Ele fornece um conjunto de ferramentas para tornar o desenvolvimento móvel. O Fabric inclui ferramentas de crash report, distribuição de builds, analytics, etc. Faça seu cadastro [aqui](https://get.fabric.io/).
