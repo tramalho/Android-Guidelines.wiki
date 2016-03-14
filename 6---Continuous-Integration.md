@@ -58,3 +58,17 @@ Adicionar uma etapa de post-build: **Archive the artifacts**
 Legenda:
 
 1. **Files to archive**, se o projeto segue as configurações padrões do Gradle, o mesmo irá criar o build no seguinte diretório: <modulo>/build/outputs/apk/.
+
+### Distribuição
+
+Através do Jenkis você pode distribuir o build de forma automática, e o exemplo que vamos utlizar é o Fabric.
+
+#### Fabric
+
+Quando você configura o [Crashlytics](https://try.crashlytics.com/), o mesmo cria uma nova task chamada **crashlyticsUploadDistribution**.
+
+Agora você pode configurar nas tasks do Gradle o comando **crashlyticsUploadDistribution**, conforme a figura abaixo:
+
+<img src="https://raw.githubusercontent.com/CIT-SWAT/Android-Guidelines/master/wiki_images/ci/fabric_ci.png"/>
+
+
