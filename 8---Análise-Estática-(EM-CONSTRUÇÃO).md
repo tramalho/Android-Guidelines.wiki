@@ -2,7 +2,7 @@
 
 # Findbugs
 
-O [Findbugs](http://findbugs.sourceforge.net/) é uma ferramenta de análise estática open source destinada a encontrar problemas em Java byte code. Portanto, esta ferramenta não encontrará potenciais problemas envolvendo o framework do Android, como problemas de xml's de layout, por exemplo. Sua análise é feita exclusivamente nos arquivos _.java_ do projeto e identificará problemas relacionado a código JAVA em geral.
+O [Findbugs](http://findbugs.sourceforge.net/) é uma ferramenta de análise estática open source destinada a encontrar problemas em Java byte code. Portanto, esta ferramenta não encontrará potenciais problemas envolvendo o framework do Android, como problemas de xml's de layout, APIs depreciadas, etc. Sua análise é feita exclusivamente nos arquivos _.java_ do projeto e identificará problemas relacionado a código JAVA em geral.
 
 O Findbugs precisa de JRE 1.7 ou superior para rodar mas pode analisar código escrito em versões do Java que vai da 1.0 a versão 1.8.
 
