@@ -1,9 +1,4 @@
-[**BuildTypes + Flavors**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/3---Mecanismos#buildtypes--flavors)  
-[**Logging**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/3---Mecanismos#logging)  
-[**Push Notification**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/3---Mecanismos#push-notification)  
-[**Assincronismo**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/3---Mecanismos#assincronismo)  
-[**Armazenamento**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/3---Mecanismos#armazenamento)  
-[**Integração com Backend**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/3---Mecanismos#integra%C3%A7%C3%A3o-com-backend)
+[**Findbugs**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/8---An%C3%A1lise-Est%C3%A1tica-(EM-CONSTRU%C3%87%C3%83O)#findbugs)
 
 # Findbugs
 
