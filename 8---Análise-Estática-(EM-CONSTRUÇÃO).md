@@ -1,5 +1,7 @@
 [**Findbugs**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/8---An%C3%A1lise-Est%C3%A1tica-(EM-CONSTRU%C3%87%C3%83O)#findbugs)
 
+[**lint**](https://github.com/CIT-SWAT/Android-Guidelines/wiki/8---An%C3%A1lise-Est%C3%A1tica-(EM-CONSTRU%C3%87%C3%83O)#lint)
+
 # Findbugs
 
 O [Findbugs](http://findbugs.sourceforge.net/) é uma ferramenta de análise estática open source destinada a encontrar problemas em Java byte code. Portanto, esta ferramenta não encontrará potenciais problemas envolvendo o framework do Android, como problemas de xml's de layout, APIs depreciadas, etc. Sua análise é feita exclusivamente nos arquivos _.java_ do projeto e identificará problemas relacionado a código JAVA em geral.
@@ -75,7 +77,7 @@ São os aquivos que compõem o projeto, Java, XML, ícones e aquivos de cofigura
 
 **lint.xml**
 
-É o arquivod de configurações que você pode usar para especificar quais checks do lint deseja excluir e personalizar os níveis de gravidade.
+É o arquivo de configurações que você pode usar para especificar quais checks do lint deseja excluir e personalizar os níveis de gravidade.
 
 
 **lint Tool**
@@ -87,7 +89,7 @@ São os aquivos que compõem o projeto, Java, XML, ícones e aquivos de cofigura
 
 O resultado pode ser visualisado no console ou no log de eventos no Android Studio.
 
-## Android Studio
+## Lint no Android Studio
 
 Como foi falado anteriormente, através do **Android Studio** é possível executar o **lint**, e também a cada build gerado o Android Studio executa o **lint**. Veja como executar abaixo:
 
@@ -103,4 +105,6 @@ Conforme mostrado anteriormente os erros são categorizados e exibidos no log de
 
 <img src="lint/3-lint.png"/>
 
-No lado direito é possível
+No lado direito é possível visualizar o resultado, com a descrição do problema e solução sugerida pelo **lint**.
+
+### Lint no Console
