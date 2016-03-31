@@ -60,3 +60,47 @@ A perspectiva do Findbugs nos fornece informações valiosas sobre os problemas 
 ![](https://github.com/CIT-SWAT/Android-Guidelines/blob/master/wiki_images/static_analysis/findbugs_plugin_04.png)
 
 ## Automatização da Análise Findbugs
+
+#Lint
+
+
+O **lint**  é uma ferramenta para analise de código que pode ajudar a identifica facilmente e corrgir problemas com a qualidade do seu código. Os problemas encontrados pelo **lint** é relatado com uma mensagem e um nível de gravidade, assim é fácila priorizar as melhorias a serem feitas.
+
+<img src="http://developer.android.com/images/tools/lint.png"/>
+
+**App Source Files**
+	
+São os aquivos que compõem o projeto, Java, XML, ícones e aquivos de cofiguração do ProGuard.
+
+
+**lint.xml**
+
+É o arquivod de configurações que você pode usar para especificar quais checks do lint deseja excluir e personalizar os níveis de gravidade.
+
+
+**lint Tool**
+
+É a ferramenta de verificação estática de código, que pode ser executada através da linha de comando ou Android Studio.
+
+
+**lint Outuput**
+
+O resultado pode ser visualisado no console ou no log de eventos no Android Studio.
+
+## Android Studio
+
+Como foi falado anteriormente, através do **Android Studio** é possível executar o **lint**, e também a cada build gerado o Android Studio executa o **lint**. Veja como executar abaixo:
+
+* No menu acesse **Analyze > Inspect Code...**, e aguarde a execução.
+
+<img src="lint/1-lint.png"/>
+
+* Resutlado
+
+<img src="lint/2-lint.png"/>
+
+Conforme mostrado anteriormente os erros são categorizados e exibidos no log de eventos na parte inferior do Android Studio.
+
+<img src="lint/3-lint.png"/>
+
+No lado direito é possível
