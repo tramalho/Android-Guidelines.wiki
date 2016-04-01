@@ -66,7 +66,7 @@ A perspectiva do Findbugs nos fornece informações valiosas sobre os problemas 
 #Lint
 
 
-O **lint**  é uma ferramenta para analise de código que pode ajudar a identifica facilmente e corrgir problemas com a qualidade do seu código. Os problemas encontrados pelo **lint** é relatado com uma mensagem e um nível de gravidade, assim é fácila priorizar as melhorias a serem feitas.
+O **lint**  é uma ferramenta para análise de código que pode ajudar a identificar facilmente e corrgir problemas com a qualidade do seu código. Os problemas encontrados pelo **lint** é relatado com uma mensagem e um nível de gravidade, assim é fácil priorizar as melhorias a serem feitas.
 
 <img src="http://developer.android.com/images/tools/lint.png"/>
 
@@ -107,4 +107,36 @@ Conforme mostrado anteriormente os erros são categorizados e exibidos no log de
 
 No lado direito é possível visualizar o resultado, com a descrição do problema e solução sugerida pelo **lint**.
 
-### Lint no Console
+### Configurando lint no Android Studio
+
+O Android Studio permite você ativar e desativar configurações do lint através de uma interface, acessando **Android Studio > Preferences > Inspections**.
+
+<img src="lint/4-lint.png"/>
+
+### lint.xml
+
+O lint.xml deve ser criado no diretório raiz do seu projeto, caso você tenha alterado as configurações padrões do lint pelo Android Studio, o mesmo o cria para você.
+
+Veja abaixo um exemplo:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Disable the given check in this project -->
+    <issue id="IconMissingDensityFolder" severity="ignore" />
+
+    <!-- Ignore the ObsoleteLayoutParam issue in the specified files -->
+    <issue id="ObsoleteLayoutParam">
+        <ignore path="res/layout/activation.xml" />
+        <ignore path="res/layout-xlarge/activation.xml" />
+    </issue>
+
+    <!-- Ignore the UselessLeaf issue in the specified file -->
+    <issue id="UselessLeaf">
+        <ignore path="res/layout/main.xml" />
+    </issue>
+
+    <!-- Change the severity of hardcoded strings to "error" -->
+    <issue id="HardcodedText" severity="error" />
+</lint>
+```
