@@ -115,7 +115,7 @@ O Android Studio permite você ativar e desativar configurações do lint atrav�
 
 ### lint.xml
 
-O lint.xml deve ser criado no diretório raiz do seu projeto, caso você tenha alterado as configurações padrões do lint pelo Android Studio, o mesmo o cria para você.
+O **lint.xml** deve ser criado no diretório raiz do seu projeto, caso você tenha alterado as configurações padrões do lint pelo Android Studio, o mesmo o cria para você.
 
 Veja abaixo um exemplo:
 
@@ -139,4 +139,40 @@ Veja abaixo um exemplo:
     <!-- Change the severity of hardcoded strings to "error" -->
     <issue id="HardcodedText" severity="error" />
 </lint>
+```
+
+### Lint no Console
+
+Também é possível executar o lint no console através do comando abaixo:
+
+```command
+./gradlew lint
+```
+
+ou
+
+```command
+lint [flags] <project directory>
+```
+
+O primeiro comando utiliza o **Gradle** para executar o lint, e output é um arquivo HTML e XML que se encontra na pasta **build > outputs** do seu módulo.
+
+<img src="lint/5-lint.png"/>
+
+Já o segundo comando gera um output no proprio console.
+
+```console
+$ lint Earthquake
+
+Scanning Earthquake: ...............................................................................................................................
+Scanning Earthquake (Phase 2): .......
+AndroidManifest.xml:23: Warning: <uses-sdk> tag appears after <application> tag [ManifestOrder]
+  <uses-sdk android:minSdkVersion="7" />
+  ^
+AndroidManifest.xml:23: Warning: <uses-sdk> tag should specify a target API level (the highest verified version; when running on later versions, compatibility behaviors may be enabled) with android:targetSdkVersion="?" [UsesMinSdkAttributes]
+  <uses-sdk android:minSdkVersion="7" />
+  ^
+res/layout/preferences.xml: Warning: The resource R.layout.preferences appears to be unused [UnusedResources]
+res: Warning: Missing density variation folders in res: drawable-xhdpi [IconMissingDensityFolder]
+0 errors, 4 warnings
 ```
